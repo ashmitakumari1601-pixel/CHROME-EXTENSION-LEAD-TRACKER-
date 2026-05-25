@@ -1,0 +1,38 @@
+const welcomeEl = document.getElementById("welcome-el")
+
+// Add the ability to choose the emoji as well!
+
+//parameters
+function greetUser(greeting, name) {
+    welcomeEl.textContent = `${greeting}, ${name} 👋`  //`greeting + ", " + name 👋`
+}
+//  arguments 
+greetUser("Howdy", "James")
+
+function add(num1, num2) {
+    return num1 + num2
+}
+
+add(3, 4)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

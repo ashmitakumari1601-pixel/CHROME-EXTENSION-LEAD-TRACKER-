@@ -1,0 +1,86 @@
+localStorage browser ka ek small memory box hota hai 😄
+
+Isme hum data save kar sakte hain so that:
+✅ browser refresh hone ke baad bhi data rahe
+✅ tab close hone ke baad bhi data rahe
+
+Simple Real-Life Example
+
+Maan lo tumne Lead Tracker me ye save kiya:
+
+https://linkedin.com
+
+Agar localStorage use nahi karte:
+❌ page refresh → data gayab
+
+But localStorage use karne se:
+✅ refresh ke baad bhi link saved rehta hai
+
+
+Where to SEE localStorage? 👀
+koi v website open karo 
+usko inspect karo 
+then :go to application where console wagera present ho 
+then after clicking to application you will see a local storage 
+Wahan tum saved data dekh sakti ho 😄
+
+-----------------Basic Syntax-------------
+
+Save data
+localStorage.setItem("name", "Ashmita")
+"name" = key
+"Ashmita" = value
+
+Get data
+localStorage.getItem("name")
+Output:
+Ashmita
+
+Delete one item
+localStorage.removeItem("name")
+
+Delete everything
+localStorage.clear()
+
+
+                JSON 
+
+Q.Why we used JSON.stringify() ?
+
+localStorage ONLY stores: strings
+But: myLeads  was an array.
+
+Example:
+["google.com", "youtube.com"]
+So before saving we convert it into string:
+JSON.stringify(myLeads)
+
+Why JSON.parse() ?
+When getting data back: browser gives string.
+So we convert back to array: JSON.parse(data)
+
+Flow in your Lead Tracker 🚀
+
+SAVE
+localStorage.setItem("myLeads",JSON.stringify(myLeads))
+Browser me links save ho gaye.
+
+GET BACK
+JSON.parse(localStorage.getItem("myLeads"))
+Saved links wapas mil gaye.
+
+FUNCTION           WORK
+JSON.stringify()  Array/Object → String
+JSON.parse()     String → Array/Object\
+
+
+let myLeads = `["www.awesomelead.com"]`
+
+// 1. Turn the myLeads string into an array
+myLeads = JSON.parse(myLeads)
+// 2. Push a new value to the array
+myLeads.push("www.lead2.com")
+// 3. Turn the array into a string again
+myLeads = JSON.stringify(myLeads)
+// 4. Console.log the string using typeof to verify that it's a string
+console.log(typeof myLeads)
